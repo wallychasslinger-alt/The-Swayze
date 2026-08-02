@@ -2,28 +2,63 @@
 
 An Expo Router + React Native + TypeScript starter with five tabs, a separate **Ask The Swayze** screen, and automatic light/dark appearance. All screens intentionally contain placeholder content. No backend, Supabase, or OpenAI integration is included.
 
-## Run on Windows with Expo Go
+## Open the app on an iPhone from Windows with Expo Go
 
-Install [Node.js LTS](https://nodejs.org/) and Expo Go on your Android or iOS device. Then open PowerShell in this repository and run:
+### Prerequisites
+
+Install the following before opening PowerShell:
+
+1. [Git for Windows](https://git-scm.com/download/win).
+2. The current [Node.js LTS](https://nodejs.org/) release (which includes npm).
+3. [Expo Go](https://apps.apple.com/app/expo-go/id982107779) from the App Store on the iPhone.
+
+The iOS Simulator is not available on Windows, so these steps use a physical iPhone.
+
+### Clone and install
+
+Open **PowerShell** and run these commands exactly:
 
 ```powershell
+git clone https://github.com/wallychasslinger-alt/The-Swayze.git
+cd The-Swayze
 npm install
-npm run typecheck
-npx expo start
 ```
 
-Scan the QR code with Expo Go (Android) or the iPhone Camera app. The computer and phone should normally be on the same Wi-Fi network. If local networking blocks discovery, use:
+### Start and open the app
+
+1. Connect the Windows computer and iPhone to the same Wi-Fi network.
+2. In the same PowerShell window, start Expo:
+
+   ```powershell
+   npx expo start
+   ```
+
+3. Wait for the terminal to display a QR code.
+4. Open the iPhone **Camera** app, point it at the QR code, and tap the **Open in Expo Go** notification. If the Camera app does not recognize it, open Expo Go and use its QR-code scanner instead.
+5. Keep PowerShell running while using the app. Press `Ctrl+C` there when you want to stop Expo.
+
+If the phone cannot connect over the local network, stop Expo with `Ctrl+C`, then start a tunnel and scan the new QR code:
 
 ```powershell
 npx expo start --tunnel
 ```
 
-Press `a` in the Expo terminal to open an installed Android emulator. Expo Go for iOS requires a physical iPhone when developing on Windows; the iOS Simulator only runs on macOS.
+The first tunnel start may ask to install an Expo tunnel dependency; answer `Y` and let npm finish. A restrictive firewall, VPN, or corporate network can still block either connection mode.
 
-## Other commands
+## Validation and other commands
+
+Run the TypeScript check after installing dependencies:
+
+```powershell
+npm run typecheck
+```
+
+Other available development commands are:
 
 ```powershell
 npm run android
+npm run ios
 npm run web
-npm run typecheck
 ```
+
+`npm run ios` requires macOS with the iOS Simulator and is not supported on Windows. On Windows, use the `npx expo start` workflow above for an iPhone.
