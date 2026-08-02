@@ -1,0 +1,16 @@
+{
+  "expo": {
+    "name": "The Swayze",
+    "slug": "the-swayze",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "theswayze",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "plugins": ["expo-router"],
+    "experiments": { "typedRoutes": true },
+    "android": { "adaptiveIcon": { "backgroundColor": "#17131f" } },
+    "ios": { "supportsTablet": true },
+    "web": { "bundler": "metro" }
+  }
+}
